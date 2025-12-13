@@ -1,0 +1,11 @@
+[package]
+name = 'nojam'
+version = '0.1.0'
+edition = '2024'
+
+[dependencies]
+microlp = '0.2.11'
+
+[[bin]]
+name = 'nojam'
+path = 'main.rs'
