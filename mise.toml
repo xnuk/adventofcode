@@ -1,0 +1,4 @@
+[tools.zig]
+version = '0.17'
+auto_update = '12h'
+minimum_release_age = '3d'
