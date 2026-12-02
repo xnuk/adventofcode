@@ -13,8 +13,8 @@ pub fn main(init: std.process.Init) !void {
     var stdin = std.Io.File.stdin();
     defer stdin.close(init.io);
 
-    var read_buf: [1024]u8 = undefined;
-    var stdin_reader = stdin.reader(init.io, &read_buf);
+    var buf: [1024]u8 = undefined;
+    var stdin_reader = stdin.reader(init.io, &buf);
     const reader = &stdin_reader.interface;
 
     var map: std.hash_map.AutoHashMap(u16, u16) = .init(init.gpa);
@@ -50,9 +50,15 @@ pub fn main(init: std.process.Init) !void {
         }
     }
 
+    var stdout = std.Io.File.stdout();
+    defer stdout.close(init.io);
+    var stdout_writer = stdout.writer(init.io, &buf);
+    const writer = &stdout_writer.interface;
+    defer writer.flush() catch {};
+
     const part1 = @as(u64, maxes[0].value) * @as(u64, maxes[1].value) * @as(u64, maxes[2].value);
-    std.debug.print("part 1: {d}\n", .{part1});
+    try writer.print("part 1: {d}\n", .{part1});
 
     const part2 = @as(u64, mins[0].value) * @as(u64, mins[1].value) * @as(u64, mins[2].value);
-    std.debug.print("part 2: {d}\n", .{part2});
+    try writer.print("part 2: {d}\n", .{part2});
 }
