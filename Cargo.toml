@@ -9,3 +9,7 @@ microlp = '0.9.0'
 [[bin]]
 name = 'day7'
 path = 'day7.rs'
+
+[[bin]]
+name = 'day8'
+path = 'day8.rs'
