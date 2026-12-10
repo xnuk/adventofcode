@@ -13,3 +13,7 @@ path = 'day7.rs'
 [[bin]]
 name = 'day8'
 path = 'day8.rs'
+
+[[bin]]
+name = 'day9'
+path = 'day9.rs'
